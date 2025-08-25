@@ -1,54 +1,65 @@
-<!-- <div class="container mt-5">
-  <div  class="row">
-    <div  class="col-md-10">
-      <div  class="card h-100">
-        <div
-          
-          class="card-header bg-primary text-white"
-        >
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-md-10">
+      <div class="card h-100">
+        <div class="card-header bg-primary text-white">
           Customer Registration Page
         </div>
-        <div  class="card-body">
-          <form
-            
-            novalidate=""
-            class="ng-untouched ng-pristine ng-valid"
-          >
-            <div  class="mb-3 row">
-              <label
-                
-                for="name"
-                class="col-sm-3 col-form-label"
-                >Name</label
-              >
-              <div  class="col-sm-9">
+        <div class="card-body">
+          <form #registrationForm="ngForm" ngForm>
+            <div class="mb-3 row">
+              <label for="name" class="col-sm-3 col-form-label">Name</label>
+              <div class="col-sm-9">
                 <input
-                  
+                  name="Studentname"
                   type="text"
                   id="name"
                   placeholder="Enter your name"
                   class="form-control"
+                  ngModel
+                  #stuName="ngModel"
+                  required
                 />
+
+                <span
+                  style="color: red"
+                  *ngIf="stuName.touched && stuName.errors?.['required']"
+                  >Please enter your name</span
+                >
               </div>
             </div>
-            <div  class="mb-3 row">
-              <label
-                
-                for="email"
-                class="col-sm-3 col-form-label"
-                >Email</label
-              >
-              <div  class="col-sm-9">
+            <div class="mb-3 row">
+              <label for="email" class="col-sm-3 col-form-label">Email</label>
+              <div class="col-sm-9">
                 <input
-                  
+                  name="Studentemail"
                   type="email"
                   id="email"
                   placeholder="Enter your email"
                   class="form-control"
+                  ngModel
+                  #stuEmail="ngModel"
+                  email
+                  required
                 />
+
+                <!-- <span *ngIf="stuName.touched && stuName.pristine">Please enter your name</span> -->
+                <!-- <span *ngIf="stuName.touched && stuName.invalid">Please enter your name</span>   -->
+                <span
+                  style="color: red"
+                  *ngIf="stuEmail.touched && stuEmail.errors?.['email']"
+                >
+                  Please enter valid email
+                 </span
+                >
+                <span
+                  style="color: red"
+                  *ngIf="stuEmail.touched && stuEmail.errors?.['required']"
+                  >Please enter valid email</span
+                >
               </div>
             </div>
-            <div  class="mb-3 row">
+            <!-- <div  class="mb-3 row">
               <label
                 
                 for="password"
@@ -64,32 +75,66 @@
                   class="form-control"
                 />
               </div>
-            </div>
-            <div  class="mb-3 row">
-              <label
-                
-                for="message"
-                class="col-sm-3 col-form-label"
+            </div> -->
+            <div class="mb-3 row">
+              <label for="message" class="col-sm-3 col-form-label"
                 >Message</label
               >
-              <div  class="col-sm-9">
+              <div class="col-sm-9">
                 <textarea
-                  
+                  name="studentmessage"
                   id="message"
                   rows="4"
                   placeholder="Enter your personal details"
                   class="form-control"
+                  minlength="10"
+                  maxlength="50"
+                  required
+                  ngModel
+                  #studentmessage="ngModel"
                 ></textarea>
+                <span
+                  style="color: red"
+                  *ngIf="studentmessage.touched && studentmessage.errors?.['required']"
+                  >Please enter your Message</span
+                >
+                <span
+                  style="color: red"
+                  *ngIf="studentmessage.touched && studentmessage.errors?.['minlength']"
+                >
+                  Please enter atleast 10 charcters</span
+                >
+                <span
+                  style="color: red"
+                  *ngIf="studentmessage.touched && studentmessage.errors?.['maxlength']"
+                >
+                  Please enter atleast 10 charcters</span
+                >
+                <!-- <span style="color:red"
+      *ngIf="studentmessage?.length > 50">
+  Maximum of 50 characters
+</span> -->
               </div>
             </div>
-            <div  class="row">
-              <div  class="col-sm-9 offset-sm-3">
+            <div class="row">
+              <div class="col-sm-9 offset-sm-3">
                 <button
-                  
                   type="submit"
                   class="btn btn-primary btn-block"
+                  (click)="
+                    DetailsAboutStudentName(stuName, stuEmail, studentmessage)
+                  "
                 >
                   Submit
+                </button>
+                |
+                <button
+                  [disabled]="registrationForm.invalid"
+                  type="submit"
+                  class="btn btn-primary btn-block"
+                  (click)="DetailsAboutForm(registrationForm)"
+                >
+                  GetFormObject
                 </button>
               </div>
             </div>
@@ -98,35 +143,33 @@
       </div>
     </div>
   </div>
-</div> -->
-
+</div>
 <!--After adding ngModel, it will understand that code is in ang [Like it will have these things. touched, untouched, dirty, paristine and  and (valid or invalid) ]. If won't add ngModel, it will take or render as html code. -->
 <!-- After adding this ngModel, add FormModule under declarations in app.module.ts-->
 <!--Then add local ref to the input tag, and assign ngModel to the localref, so that it will have all these stages [T, UT, P, D , V, INVALID]-->
-<div style="padding: 100px; margin-left: 200px">
-  <!-- touched , untouched , pristine , dirty ,  and (valid or invalid) -->
+<!-- <div style="padding: 100px; margin-left: 200px"> -->
+<!-- touched , untouched , pristine , dirty ,  and (valid or invalid) -->
 
-  <form>
+<!-- <form>
     <label>FirstName*</label>
-    <input name="StudentName" type="text" ngModel #stuName="ngModel" required />
-    <br />
-    <!-- <span *ngIf="stuName.touched && stuName.pristine">Please enter your name</span> -->
+    <input name="StudentName" type="text" ngModel #stuName="ngModel"  required/>
+    <br /> -->
+<!-- <span *ngIf="stuName.touched && stuName.pristine">Please enter your name</span> -->
 
-    <!--If u mention required [ng-valid will change to ng-invalid], we must enter a value in the textbox-->
+<!--If u mention required [ng-valid will change to ng-invalid], we must enter a value in the textbox-->
 
-    <!-- <span *ngIf="stuName.touched && stuName.invalid">Please enter your name</span>   -->
-    <span *ngIf="stuName.touched && stuName.errors?.['required']">Please enter your name</span>
-      
-    
-    <br />
+<!-- <span *ngIf="stuName.touched && stuName.invalid">Please enter your name</span>   -->
+<!-- <span *ngIf="stuName.touched && stuName.errors?.['required']">Please enter your name</span> -->
+
+<!-- <br />
 
     <label>Email*</label>
     <input  name="StudentEmail" type="text" ngModel #stuEmail="ngModel" email required/>
      
-    <br />
-    <!-- <span *ngIf="stuName.touched && stuName.pristine">Please enter your name</span> -->
-    <!-- <span *ngIf="stuName.touched && stuName.invalid">Please enter your name</span>   -->
-    <span *ngIf="stuEmail.touched && stuEmail.errors?.['email']">Please enter valid email id</span>
+    <br /> -->
+<!-- <span *ngIf="stuName.touched && stuName.pristine">Please enter your name</span> -->
+<!-- <span *ngIf="stuName.touched && stuName.invalid">Please enter your name</span>   -->
+<!-- <span *ngIf="stuEmail.touched && stuEmail.errors?.['email']">Please enter valid email id</span>
       
     <br />
   </form>
@@ -141,4 +184,4 @@
     <p>For Understand</p>
     <button class = "btn btn-primary" (click)="DetailsAboutStudentName(stuName, stuEmail)">Submit</button>
   </div>
-</div>
+</div> -->
