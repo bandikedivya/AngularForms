@@ -11,7 +11,7 @@ export class RegistrationFormComponent {
 
   studentmessage: string = ''; 
   
-  DetailsAboutStudentName(studetndetails:NgModel , stuEmail:NgModel,studentmessage: NgModel){
+  DetailsAboutStudentName(studetndetails:NgModel , stuEmail:NgModel,studentmessage: NgModel, stuPassword: NgModel){
           console.log(studetndetails);       // object
           console.log(studetndetails.errors)  // errors
 
@@ -25,5 +25,16 @@ export class RegistrationFormComponent {
  DetailsAboutForm(registrationForm:any){
      console.log(registrationForm)
  }
+
+optionsList = [
+    {
+      name: 'Yes',
+      value: 1,
+    },
+    {
+      name: 'No',
+      value: 1,
+    },
+  ];
 
 }

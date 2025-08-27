@@ -1,0 +1,28 @@
+/* #name.ng-invalid.ng-touched{
+     border:1px solid red;
+}
+
+#email.ng-invalid.ng-touched{
+     border:1px solid red;
+} */
+
+#name.ng-invalid.ng-touched{
+    border: 2px solid red;
+}
+
+#email.ng-invalid.ng-touched{
+    border: 2px solid red;
+}
+
+#message.ng-invalid.ng-touched{
+    border: 2px solid red;
+}
+
+select.ng-invalid.ng-touched{
+    border: 2px solid red;
+}
+
+#password.ng-invalid.ng-touched{
+    border: 2px solid red;
+}
+

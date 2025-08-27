@@ -17,3 +17,12 @@
 #message.ng-invalid.ng-touched{
     border: 2px solid red;
 }
+
+select.ng-invalid.ng-touched{
+    border: 2px solid red;
+}
+
+#password.ng-invalid.ng-touched{
+    border: 2px solid red;
+}
+

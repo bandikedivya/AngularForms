@@ -28,6 +28,32 @@
                 >
               </div>
             </div>
+
+             <div  class="mb-3 row">
+              <label
+                
+                for="name"
+                class="col-sm-3 col-form-label"
+                >Password*</label
+              >
+              <div  class="col-sm-9">
+                <input
+                  name="studentPassword"
+                  type="text"
+                  id="password"
+                  placeholder="Enter your password"
+                  class="form-control"
+                  ngModel #stuPassword="ngModel" required
+                  pattern="[A-z]{5}[@*#!$&]{1}[0-9]{5}"
+                />
+                
+                <span style="color:red" *ngIf="stuPassword.touched && stuPassword.errors?.['required']">Please enter your Password</span>  
+                 <span style="color:red" *ngIf="stuPassword.touched && stuPassword.errors?.['pattern']">Please enter correct format. Ex:Abcdef@12345</span>
+              </div>
+            </div>
+
+
+
             <div class="mb-3 row">
               <label for="email" class="col-sm-3 col-form-label">Email</label>
               <div class="col-sm-9">
@@ -116,13 +142,38 @@
 </span> -->
               </div>
             </div>
+
+             <!--Drodown-->
+            <div  class="mb-3 row">
+              <label
+                
+                for="Options"
+                class="col-sm-3 col-form-label"
+                >Select Option*</label
+              >
+              <div  class="col-sm-9">
+
+                <select id = "Options " name="choiceName" class="form-select" #choice="ngModel"  ngModel required>
+                     <option value="" selected disabled>Select an option</option>
+                     <option [value]="option.value" *ngFor="let option of optionsList">{{option.name}}</option>
+                </select>
+                
+                <span style="color:red" *ngIf="choice.touched && choice.errors?.['required']">
+                    Please select your choice
+                </span>
+
+              </div>
+            </div>
+
+
+
             <div class="row">
               <div class="col-sm-9 offset-sm-3">
                 <button
                   type="submit"
                   class="btn btn-primary btn-block"
                   (click)="
-                    DetailsAboutStudentName(stuName, stuEmail, studentmessage)
+                    DetailsAboutStudentName(stuName, stuEmail, studentmessage,stuPassword)
                   "
                 >
                   Submit
